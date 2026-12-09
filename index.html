@@ -2,6 +2,11 @@
 <html lang="tr" class="dark max-lg:overflow-hidden max-lg:h-full">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://script.google.com https://*.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.clarity.ms; img-src 'self' data: https:; frame-src 'none'; frame-ancestors 'none'; object-src 'none';">
+    <meta http-equiv="X-Frame-Options" content="DENY">
     <script>
         const savedTheme = localStorage.getItem('theme');
         const isDark = savedTheme ? (savedTheme === 'dark') : true;
@@ -11,11 +16,13 @@
             document.documentElement.classList.remove('dark');
         }
     </script>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://script.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: https:; frame-src 'none'; frame-ancestors 'none'; object-src 'none';">
-    <meta http-equiv="X-Frame-Options" content="DENY">
+    <script type="text/javascript">
+        (function (c, l, a, r, i, t, y) {
+            c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments) };
+            t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+            y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, "clarity", "script", "zqjmqazf6t");
+    </script>
     <title>RieStudio</title>
     <link rel="icon" type="image/png" href="assets/icons/riestudio.png">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -70,7 +77,8 @@
                 <!-- Logo -->
                 <div class="flex-shrink-0 -ml-4 md:ml-0 flex items-center gap-4">
                     <a href="index.html" class="flex items-center">
-                        <img id="navbarLogo" src="assets/images/brand/riestudio-dark.png" alt="Logo" class="h-24 w-auto md:h-36">
+                        <img id="navbarLogo" src="assets/images/brand/riestudio-dark.png" alt="Logo"
+                            class="h-24 w-auto md:h-36">
                     </a>
                     <!-- Theme Toggle -->
                     <button id="themeToggleBtn" onclick="toggleTheme()"
@@ -175,7 +183,8 @@
                     <div class="flex items-center">
                         <button id="mobile-menu-button" class="text-gray-300 hover:text-white focus:outline-none"
                             aria-label="Menüyü Aç">
-                            <svg id="menu-icon" class="h-8 w-8 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg id="menu-icon" class="h-8 w-8 transition-transform duration-300" fill="none"
+                                viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                     d="M4 6h16M4 12h16M4 18h16" />
                             </svg>
@@ -319,10 +328,15 @@
             <div class="absolute left-[5%] top-[10%] cube-animate-slow">
                 <div
                     class="w-12 h-12 rounded-2xl bg-[#9C035D] cube-dice cube-dice-magenta flex items-center justify-center">
-                    <svg viewBox="18 7 28 52" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-7 h-7 object-contain flex-shrink-0 select-none" aria-label="Devtoo">
-                        <path d="M36 8C39 8 42 10.5 43 13C40 13.5 37 15 35 17.5L32 15C33.5 12 34.5 9 36 8Z" fill="#FFFFFF" />
-                        <path d="M35 17.5C39 18 43 22 43.5 27C44 34 38 43 33 49C29.5 53.5 25 57 23 58C23.5 55 25.5 50.5 25 46C24 39.5 19.5 31.5 22 24C24 18.5 30 17 35 17.5Z" fill="#D90429" />
-                        <path d="M35 17.5C39 18 43 22 43.5 27C44 34 38 43 33 49L31 38C32 30 33 22 35 17.5Z" fill="#A00C24" />
+                    <svg viewBox="18 7 28 52" fill="none" xmlns="http://www.w3.org/2000/svg"
+                        class="w-7 h-7 object-contain flex-shrink-0 select-none" aria-label="Devtoo">
+                        <path d="M36 8C39 8 42 10.5 43 13C40 13.5 37 15 35 17.5L32 15C33.5 12 34.5 9 36 8Z"
+                            fill="#FFFFFF" />
+                        <path
+                            d="M35 17.5C39 18 43 22 43.5 27C44 34 38 43 33 49C29.5 53.5 25 57 23 58C23.5 55 25.5 50.5 25 46C24 39.5 19.5 31.5 22 24C24 18.5 30 17 35 17.5Z"
+                            fill="#D90429" />
+                        <path d="M35 17.5C39 18 43 22 43.5 27C44 34 38 43 33 49L31 38C32 30 33 22 35 17.5Z"
+                            fill="#A00C24" />
                     </svg>
                 </div>
             </div>
@@ -331,7 +345,8 @@
             <div class="absolute left-[26%] top-[30%] cube-animate-fast">
                 <div
                     class="w-9 h-9 rounded-xl bg-[#0C0C0C] dark:bg-[#F9FAFB] cube-dice cube-dice-neutral flex items-center justify-center">
-                    <img decoding="async" loading="lazy" src="assets/images/box/planca-box.png" alt="Planca" class="w-6 h-6 object-contain">
+                    <img decoding="async" loading="lazy" src="assets/images/box/planca-box.png" alt="Planca"
+                        class="w-6 h-6 object-contain">
                 </div>
             </div>
 
@@ -339,7 +354,8 @@
             <div class="absolute left-[48%] top-[8%] cube-animate-mid">
                 <div
                     class="w-7 h-7 rounded-lg bg-[#9C035D] cube-dice cube-dice-magenta flex items-center justify-center">
-                    <img decoding="async" loading="lazy" src="assets/images/box/opsbare-box.png" alt="OpsBare" class="w-5 h-5 object-contain">
+                    <img decoding="async" loading="lazy" src="assets/images/box/opsbare-box.png" alt="OpsBare"
+                        class="w-5 h-5 object-contain">
                 </div>
             </div>
 
@@ -348,8 +364,7 @@
                 <div
                     class="w-6 h-6 rounded-lg bg-[#0C0C0C] dark:bg-[#F9FAFB] cube-dice cube-dice-neutral flex items-center justify-center">
                     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#ffffff"
-                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
-                        class="w-3.5 h-3.5">
+                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5">
                         <rect x="2" y="3" width="20" height="14" rx="2" ry="2" />
                         <line x1="8" y1="21" x2="16" y2="21" />
                         <line x1="12" y1="17" x2="12" y2="21" />
@@ -373,7 +388,8 @@
             <div class="absolute left-[16%] top-[62%] cube-animate-mid">
                 <div
                     class="w-10 h-10 rounded-xl bg-[#0C0C0C] dark:bg-[#F9FAFB] cube-dice cube-dice-neutral flex items-center justify-center">
-                    <img decoding="async" loading="lazy" src="assets/images/box/oneribul-box.png" alt="ÖneriBul" class="w-8 h-8 object-contain">
+                    <img decoding="async" loading="lazy" src="assets/images/box/oneribul-box.png" alt="ÖneriBul"
+                        class="w-8 h-8 object-contain">
                 </div>
             </div>
 
@@ -393,7 +409,8 @@
             <div class="absolute left-[44%] top-[42%] cube-animate-slow">
                 <div
                     class="w-10 h-10 rounded-xl bg-[#0C0C0C] dark:bg-[#F9FAFB] cube-dice cube-dice-neutral flex items-center justify-center">
-                    <img decoding="async" loading="lazy" src="assets/images/box/ganot-box.png" alt="Ganot" class="w-6 h-6 object-contain">
+                    <img decoding="async" loading="lazy" src="assets/images/box/ganot-box.png" alt="Ganot"
+                        class="w-6 h-6 object-contain">
                 </div>
             </div>
         </div>
