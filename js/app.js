@@ -539,10 +539,9 @@ function initNavSlidingIndicator() {
         const containerRect = container.getBoundingClientRect();
         const elRect = el.getBoundingClientRect();
 
-        const insetLeft = 10;
-        const insetRight = 4;
-        const localLeft = (elRect.left - containerRect.left) + insetLeft;
-        const width = Math.max(elRect.width - insetLeft - insetRight, 20);
+        const inset = 2;
+        const localLeft = (elRect.left - containerRect.left) + inset;
+        const width = Math.max(elRect.width - inset * 2, 20);
 
         indicator.style.left = `${localLeft}px`;
         indicator.style.width = `${width}px`;
@@ -550,7 +549,7 @@ function initNavSlidingIndicator() {
 
         if (bgBeam) {
             const tan15 = Math.tan(15 * Math.PI / 180);
-            const beamLeftAtTop = (elRect.left + insetLeft) + (elRect.top * tan15);
+            const beamLeftAtTop = (elRect.left + inset) + (elRect.top + elRect.height / 2) * tan15;
 
             bgBeam.style.left = `${beamLeftAtTop}px`;
             bgBeam.style.width = `${width}px`;

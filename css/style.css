@@ -2617,7 +2617,7 @@ html:not(.dark) .nav-bg-beam {
     bottom: 3px;
     height: calc(100% - 6px);
     transform: skewX(-15deg);
-    transform-origin: 0 0 !important;
+    transform-origin: center center !important;
     background-color: #9C035D !important;
     box-shadow: 0 4px 20px rgba(156, 3, 93, 0.45) !important;
     border-radius: 4px !important;
@@ -2669,7 +2669,6 @@ html:not(.dark) #navTabsContainer .nav-link-item::before {
 
 #navTabsContainer .nav-link-item span {
     display: inline-block;
-    transform: translateX(-3px);
 }
 
 #navTabsContainer .nav-link-item.active-nav-item,
