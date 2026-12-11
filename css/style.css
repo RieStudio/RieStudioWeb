@@ -3186,3 +3186,246 @@ html:not(.dark) .cube-dice-neutral {
 .cube-animate-mid {
     animation: floatCubeSlow 4.2s ease-in-out infinite 1s;
 }
+
+/* ==========================================================================
+   Editorial Legal Pages (Privacy Policy, Account Deletion, Terms of Use)
+   ========================================================================== */
+
+.legal-shell {
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 8.5rem 1.25rem 6rem;
+}
+
+@media (min-width: 640px) {
+    .legal-shell {
+        padding: 9.5rem 2rem 6.5rem;
+    }
+}
+
+.legal-accent {
+    width: 2.5rem;
+    height: 2px;
+    background-color: #9C035D;
+    margin-bottom: 1.25rem;
+}
+
+.legal-header {
+    padding-bottom: 2rem;
+    margin-bottom: 2.25rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html:not(.dark) .legal-header {
+    border-bottom-color: rgba(17, 24, 39, 0.1);
+}
+
+.legal-meta {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #71717a;
+}
+
+html:not(.dark) .legal-meta {
+    color: #6b7280;
+}
+
+/* Editorial Section Flow (Terms & Web Policy) */
+.legal-section {
+    padding: 1.85rem 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.legal-section:first-child {
+    padding-top: 0;
+    border-top: none;
+}
+
+html:not(.dark) .legal-section {
+    border-top-color: rgba(17, 24, 39, 0.08);
+}
+
+/* Editorial Document Prose (App Privacy Policies) */
+.legal-doc {
+    color: #a1a1aa;
+}
+
+html:not(.dark) .legal-doc {
+    color: #4b5563;
+}
+
+.legal-doc h2 {
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #ffffff;
+    margin-top: 2.25rem;
+    padding-top: 1.75rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+html:not(.dark) .legal-doc h2 {
+    color: #111827 !important;
+    border-top-color: rgba(17, 24, 39, 0.08);
+}
+
+.legal-doc h3 {
+    font-size: 0.975rem;
+    font-weight: 600;
+    color: #f4f4f5;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+html:not(.dark) .legal-doc h3 {
+    color: #111827 !important;
+}
+
+.legal-doc p,
+.legal-doc li {
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    color: #a1a1aa;
+}
+
+html:not(.dark) .legal-doc p,
+html:not(.dark) .legal-doc li {
+    color: #4b5563 !important;
+}
+
+.legal-doc strong {
+    color: #f4f4f5;
+    font-weight: 600;
+}
+
+html:not(.dark) .legal-doc strong {
+    color: #111827 !important;
+}
+
+.legal-doc ul li::marker {
+    color: #9C035D;
+}
+
+.legal-doc code {
+    font-size: 0.85em;
+    padding: 0.125rem 0.4rem;
+    border-radius: 0.375rem;
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #e4e4e7;
+}
+
+html:not(.dark) .legal-doc code {
+    background-color: #f3f4f6;
+    border-color: #e5e7eb;
+    color: #1f2937;
+}
+
+/* Directory Cards on Privacy Hub */
+.legal-directory-label {
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: #71717a;
+    margin-bottom: 0.875rem;
+}
+
+html:not(.dark) .legal-directory-label {
+    color: #6b7280;
+}
+
+.legal-app-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.95rem 1.1rem;
+    border-radius: 0.875rem;
+    background-color: rgba(24, 24, 27, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+
+.legal-app-card:hover {
+    background-color: rgba(24, 24, 27, 0.75);
+}
+
+html:not(.dark) .legal-app-card {
+    background-color: #ffffff;
+    border-color: rgba(17, 24, 39, 0.1);
+}
+
+html:not(.dark) .legal-app-card:hover {
+    background-color: #ffffff;
+    box-shadow: 0 4px 16px -4px rgba(0, 0, 0, 0.06);
+}
+
+.legal-app-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #a1a1aa;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.legal-app-card:hover .legal-app-link,
+.legal-app-link:hover {
+    color: #ffffff;
+}
+
+html:not(.dark) .legal-app-link {
+    color: #6b7280;
+}
+
+html:not(.dark) .legal-app-card:hover .legal-app-link,
+html:not(.dark) .legal-app-link:hover {
+    color: #9C035D;
+}
+
+.legal-app-link svg {
+    transition: transform 0.2s ease;
+}
+
+.legal-app-card:hover .legal-app-link svg,
+.legal-app-link:hover svg {
+    transform: translateX(2px);
+}
+
+/* Subtle Contact Button for Legal Pages */
+.legal-contact-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.1rem;
+    border-radius: 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #f4f4f5;
+    background-color: rgba(24, 24, 27, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.legal-contact-btn:hover {
+    border-color: #9C035D;
+    background-color: rgba(156, 3, 93, 0.14);
+    color: #ffffff;
+}
+
+html:not(.dark) .legal-contact-btn {
+    color: #111827 !important;
+    background-color: #ffffff;
+    border-color: rgba(17, 24, 39, 0.14);
+}
+
+html:not(.dark) .legal-contact-btn:hover {
+    border-color: #9C035D;
+    background-color: rgba(156, 3, 93, 0.06);
+    color: #9C035D !important;
+}
