@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="1024"
+     height="1024"
+     viewBox="18 18 72 72"
+     role="img"
+     aria-label="Bardrop App Icon">
+
+    <!-- Background Layer (exact paths from ic_launcher_background.xml, cropped to 72x72 adaptive-icon visible frame) -->
+    <g id="ic_launcher_background">
+        <!-- Deep matte charcoal-espresso drafting canvas -->
+        <path fill="#1A1B1E"
+              d="M0,0h108v108h-108z" />
+
+        <!-- Subtle centered vertical zero-axis hairline -->
+        <path fill="none"
+              stroke="#2A2D33"
+              stroke-width="0.7"
+              d="M54,14L54,94" />
+
+        <!-- Fine architectural calibrated tick marks along zero axis & horizon -->
+        <path fill="none"
+              stroke="#2A2D33"
+              stroke-width="0.7"
+              d="M51.5,24L56.5,24 M52.2,32L55.8,32 M52.2,78L55.8,78 M51.5,84L56.5,84 M20,56.5L24,56.5 M84,56.5L88,56.5" />
+    </g>
+
+    <!-- Foreground Layer (exact paths from ic_launcher_foreground.xml, centered in 64dp inner safe zone) -->
+    <g id="ic_launcher_foreground">
+        <!-- Hovering Right Ivory Ceramic Tile (vertical mid-drop above raised right arm) -->
+        <!-- Two faint crisp vertical drop ticks above hovering tile -->
+        <path fill="none"
+              stroke="#7A808B"
+              stroke-width="0.95"
+              stroke-linecap="round"
+              d="M66.2,26.8L66.2,30.2 M71.2,26.8L71.2,30.2" />
+
+        <!-- Right ivory tile bottom thickness lip -->
+        <path fill="#C7BEB0"
+              d="M64.2,33.2 L73.2,33.2 Q74.7,33.2 74.7,34.7 L74.7,43.0 Q74.7,44.5 73.2,44.5 L64.2,44.5 Q62.7,44.5 62.7,43.0 L62.7,34.7 Q62.7,33.2 64.2,33.2 Z" />
+
+        <!-- Right ivory tile warm matte face -->
+        <path fill="#F2ECE1"
+              d="M64.2,32.5 L73.2,32.5 Q74.7,32.5 74.7,34.0 L74.7,41.3 Q74.7,42.8 73.2,42.8 L64.2,42.8 Q62.7,42.8 62.7,41.3 L62.7,34.0 Q62.7,32.5 64.2,32.5 Z" />
+
+        <!-- Right ivory tile subtle top bevel sheen -->
+        <path fill="#FAF6EF"
+              d="M64.3,32.5 L73.1,32.5 Q74.4,32.5 74.6,33.5 L62.8,33.5 Q63.0,32.5 64.3,32.5 Z" />
+
+        <!-- Right ivory tile 1 centered dark engraved pip -->
+        <path fill="#262421"
+              d="M68.7,36.2 A1.45,1.45 0 1,0 68.7,39.1 A1.45,1.45 0 1,0 68.7,36.2 Z" />
+
+        <!-- Tilted Machined Brass Balance Beam + Seated Left Terracotta Weight Tile (-7 deg) -->
+        <g transform="rotate(-7 54 56.5)">
+            <!-- Seated Left Terracotta Tile bottom thickness lip -->
+            <path fill="#8C2E1A"
+                  d="M34.0,39.6 L44.4,39.6 Q45.9,39.6 45.9,41.1 L45.9,52.6 Q45.9,53.2 44.8,53.2 L33.6,53.2 Q32.5,53.2 32.5,52.6 L32.5,41.1 Q32.5,39.6 34.0,39.6 Z" />
+
+            <!-- Seated Left Terracotta Tile matte face -->
+            <path fill="#C94A2E"
+                  d="M34.0,38.8 L44.4,38.8 Q45.9,38.8 45.9,40.3 L45.9,50.8 Q45.9,51.6 44.8,51.6 L33.6,51.6 Q32.5,51.6 32.5,50.8 L32.5,40.3 Q32.5,38.8 34.0,38.8 Z" />
+
+            <!-- Seated Left Terracotta Tile thin top bevel highlight -->
+            <path fill="#DE6449"
+                  d="M34.1,38.8 L44.3,38.8 Q45.6,38.8 45.8,39.9 L32.6,39.9 Q32.8,38.8 34.1,38.8 Z" />
+
+            <!-- Seated Left Terracotta Tile 2 crisp engraved cream pips -->
+            <path fill="#F2ECE1"
+                  d="M36.8,42.3 A1.35,1.35 0 1,0 36.8,45.0 A1.35,1.35 0 1,0 36.8,42.3 Z M41.6,42.3 A1.35,1.35 0 1,0 41.6,45.0 A1.35,1.35 0 1,0 41.6,42.3 Z" />
+
+            <!-- Beam dark machined underside edge -->
+            <path fill="#785316"
+                  d="M28.2,57.2 L79.8,57.2 L79.2,59.0 L28.8,59.0 Z" />
+
+            <!-- Beam warm matte brass body -->
+            <path fill="#B8832A"
+                  d="M27.6,54.2 L80.4,54.2 L79.8,57.4 L28.2,57.4 Z" />
+
+            <!-- Beam crisp top rim highlight -->
+            <path fill="#D8A648"
+                  d="M28.4,53.0 L79.6,53.0 L80.4,54.2 L27.6,54.2 Z" />
+
+            <!-- Subtle milled notch indents along top edge -->
+            <path fill="#785316"
+                  d="M33.2,53.0h1.1v1.0h-1.1z M43.4,53.0h1.1v1.0h-1.1z M53.45,53.0h1.1v1.0h-1.1z M63.5,53.0h1.1v1.0h-1.1z M73.7,53.0h1.1v1.0h-1.1z" />
+        </g>
+
+        <!-- Precision Fulcrum Hub directly beneath beam -->
+        <!-- Tiny crisp top zero-index pointer tick -->
+        <path fill="#E8E2D5"
+              d="M54.0,53.6 L55.4,56.0 L52.6,56.0 Z" />
+
+        <!-- Outer matte ivory-steel ring -->
+        <path fill="#E8E2D5"
+              d="M54,56.5 A8.5,8.5 0 1,0 54,73.5 A8.5,8.5 0 1,0 54,56.5 Z" />
+
+        <!-- Subtle inner machined bevel ring -->
+        <path fill="#B9B2A6"
+              d="M54,58.6 A6.4,6.4 0 1,0 54,71.4 A6.4,6.4 0 1,0 54,58.6 Z" />
+
+        <!-- Recessed dark inner cavity -->
+        <path fill="#1A1B1E"
+              d="M54,59.8 A5.2,5.2 0 1,0 54,70.2 A5.2,5.2 0 1,0 54,59.8 Z" />
+
+        <!-- Warm brass center pivot pin -->
+        <path fill="#C99232"
+              d="M54,62.6 A2.4,2.4 0 1,0 54,67.4 A2.4,2.4 0 1,0 54,62.6 Z" />
+
+        <!-- Subtle specular pin core -->
+        <path fill="#E2B862"
+              d="M53.6,63.4 A0.85,0.85 0 1,0 53.6,65.1 A0.85,0.85 0 1,0 53.6,63.4 Z" />
+    </g>
+</svg>
