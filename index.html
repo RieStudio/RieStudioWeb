@@ -1260,7 +1260,9 @@
             const targetsCalendar = [];
             const targetsOneribul = [];
             const targetsOpsbare = [];
-            let mode = 'float'; // 'float', 'web', 'automation', 'calendar', 'oneribul', 'opsbare', 'logo'
+            const targetsBardrop = [];
+            const targetsDevtoo = [];
+            let mode = 'float'; // 'float', 'web', 'automation', 'calendar', 'oneribul', 'opsbare', 'bardrop', 'devtoo', 'logo'
             let prevMode = 'float';
             let modeTransitionStart = 0;
             const TRANSITION_DURATION = 1800; // ms
@@ -1623,6 +1625,226 @@
                     }
                     targetsOpsbare.push({ x: px, y: py, ...greenColor });
                 }
+
+                // 9. Bardrop Icon Foreground Shape ('bardrop' — no background)
+                const bdScale = 4.2;
+                const bdOx = 200, bdOy = 175;
+                const bdMap = (x, y) => ({ x: bdOx + (x - 54) * bdScale, y: bdOy + (y - 54) * bdScale });
+                const bdRad = (-7 * Math.PI) / 180;
+                const bdCos = Math.cos(bdRad), bdSin = Math.sin(bdRad);
+                const bdRotMap = (x, y) => {
+                    const dx = x - 54, dy = y - 56.5;
+                    return bdMap(54 + dx * bdCos - dy * bdSin, 56.5 + dx * bdSin + dy * bdCos);
+                };
+
+                const bdIvory = { r: 242, g: 236, b: 225, lightR: 75, lightG: 72, lightB: 66 };
+                const bdSteel = { r: 232, g: 226, b: 213, lightR: 90, lightG: 86, lightB: 80 };
+                const bdBevel = { r: 185, g: 178, b: 166, lightR: 120, lightG: 114, lightB: 106 };
+                const bdTick = { r: 122, g: 128, b: 139, lightR: 100, lightG: 106, lightB: 116 };
+                const bdTerra = { r: 201, g: 74, b: 46, lightR: 186, lightG: 58, lightB: 32 };
+                const bdBrass = { r: 216, g: 166, b: 72, lightR: 168, lightG: 118, lightB: 28 };
+                const bdBrassBody = { r: 184, g: 131, b: 42, lightR: 146, lightG: 98, lightB: 20 };
+
+                // Tilted Brass Balance Beam outline + body fill (indices 0..234 = 235 pts)
+                const beamTopL = { x: 28.4, y: 53.0 }, beamTopR = { x: 79.6, y: 53.0 };
+                const beamBotR = { x: 79.2, y: 59.0 }, beamBotL = { x: 28.8, y: 59.0 };
+                for (let i = 0; i < 65; i++) {
+                    const p = i / 64;
+                    targetsBardrop.push({ ...bdRotMap(beamTopL.x + p * (beamTopR.x - beamTopL.x), beamTopL.y), ...bdBrass });
+                }
+                for (let i = 0; i < 65; i++) {
+                    const p = i / 64;
+                    targetsBardrop.push({ ...bdRotMap(beamBotL.x + p * (beamBotR.x - beamBotL.x), beamBotL.y), ...bdBrassBody });
+                }
+                for (let i = 0; i < 105; i++) {
+                    const rx = 28.0 + Math.random() * 52.0;
+                    const ry = 53.4 + Math.random() * 5.2;
+                    targetsBardrop.push({ ...bdRotMap(rx, ry), ...(ry < 55.2 ? bdBrass : bdBrassBody) });
+                }
+
+                // Seated Left Terracotta Weight Tile (-7 deg, indices 235..364 = 130 pts)
+                const tX0 = 32.5, tY0 = 38.8, tW = 13.4, tH = 14.4;
+                for (let i = 0; i < 52; i++) {
+                    const p = i / 52;
+                    let tx, ty;
+                    if (p < 0.25) { tx = tX0 + (p / 0.25) * tW; ty = tY0; }
+                    else if (p < 0.5) { tx = tX0 + tW; ty = tY0 + ((p - 0.25) / 0.25) * tH; }
+                    else if (p < 0.75) { tx = tX0 + tW - ((p - 0.5) / 0.25) * tW; ty = tY0 + tH; }
+                    else { tx = tX0; ty = tY0 + tH - ((p - 0.75) / 0.25) * tH; }
+                    targetsBardrop.push({ ...bdRotMap(tx, ty), ...bdTerra });
+                }
+                // 2 engraved cream pips on terracotta tile (16 pts)
+                [{ x: 36.8, y: 43.65 }, { x: 41.6, y: 43.65 }].forEach(pip => {
+                    for (let i = 0; i < 8; i++) {
+                        const th = (i / 8) * Math.PI * 2;
+                        targetsBardrop.push({ ...bdRotMap(pip.x + Math.cos(th) * 0.9, pip.y + Math.sin(th) * 0.9), ...bdIvory });
+                    }
+                });
+                // Terracotta interior fill (62 pts)
+                let tAdded = 0;
+                while (tAdded < 62) {
+                    const rx = tX0 + 0.8 + Math.random() * (tW - 1.6);
+                    const ry = tY0 + 0.8 + Math.random() * (tH - 1.6);
+                    if (Math.hypot(rx - 36.8, ry - 43.65) < 1.8 || Math.hypot(rx - 41.6, ry - 43.65) < 1.8) continue;
+                    targetsBardrop.push({ ...bdRotMap(rx, ry), ...bdTerra });
+                    tAdded++;
+                }
+
+                // Hovering Right Ivory Ceramic Tile (indices 365..469 = 105 pts)
+                const iX0 = 62.7, iY0 = 32.5, iW = 12.0, iH = 12.0;
+                for (let i = 0; i < 48; i++) {
+                    const p = i / 48;
+                    let ix, iy;
+                    if (p < 0.25) { ix = iX0 + (p / 0.25) * iW; iy = iY0; }
+                    else if (p < 0.5) { ix = iX0 + iW; iy = iY0 + ((p - 0.25) / 0.25) * iH; }
+                    else if (p < 0.75) { ix = iX0 + iW - ((p - 0.5) / 0.25) * iW; iy = iY0 + iH; }
+                    else { ix = iX0; iy = iY0 + iH - ((p - 0.75) / 0.25) * iH; }
+                    targetsBardrop.push({ ...bdMap(ix, iy), ...bdIvory });
+                }
+                // Ivory tile centered pip accent (10 pts)
+                for (let i = 0; i < 10; i++) {
+                    const th = (i / 10) * Math.PI * 2;
+                    targetsBardrop.push({ ...bdMap(68.7 + Math.cos(th) * 1.15, 37.65 + Math.sin(th) * 1.15), ...bdBevel });
+                }
+                // Ivory tile fill (47 pts)
+                let iAdded = 0;
+                while (iAdded < 47) {
+                    const rx = iX0 + 0.8 + Math.random() * (iW - 1.6);
+                    const ry = iY0 + 0.8 + Math.random() * (iH - 1.6);
+                    if (Math.hypot(rx - 68.7, ry - 37.65) < 2.0) continue;
+                    targetsBardrop.push({ ...bdMap(rx, ry), ...bdIvory });
+                    iAdded++;
+                }
+
+                // Vertical drop ticks above ivory tile (20 pts)
+                [66.2, 71.2].forEach(tx => {
+                    for (let i = 0; i < 10; i++) {
+                        targetsBardrop.push({ ...bdMap(tx, 26.8 + (i / 9) * 3.4), ...bdTick });
+                    }
+                });
+
+                // Precision Fulcrum Hub directly beneath beam (160 pts)
+                // Top zero-index pointer triangle (12 pts)
+                for (let i = 0; i < 12; i++) {
+                    const p = i / 11;
+                    const px = i < 6 ? 52.6 + (p * 2) * 1.4 : 54.0 + ((p - 0.5) * 2) * 1.4;
+                    const py = i < 6 ? 56.0 - (p * 2) * 2.4 : 53.6 + ((p - 0.5) * 2) * 2.4;
+                    targetsBardrop.push({ ...bdMap(px, py), ...bdSteel });
+                }
+                // Outer matte steel ring (90 pts, indices 502..591)
+                for (let i = 0; i < 90; i++) {
+                    const th = (i / 90) * Math.PI * 2;
+                    targetsBardrop.push({ ...bdMap(54 + Math.cos(th) * 8.5, 65 + Math.sin(th) * 8.5), ...bdSteel });
+                }
+                // Inner bevel ring (38 pts)
+                for (let i = 0; i < 38; i++) {
+                    const th = (i / 38) * Math.PI * 2;
+                    targetsBardrop.push({ ...bdMap(54 + Math.cos(th) * 6.4, 65 + Math.sin(th) * 6.4), ...bdBevel });
+                }
+                // Warm brass center pivot pin (20 pts)
+                for (let i = 0; i < 20; i++) {
+                    const th = (i / 20) * Math.PI * 2;
+                    const pr = i < 12 ? 2.2 : 0.9;
+                    targetsBardrop.push({ ...bdMap(54 + Math.cos(th) * pr, 65 + Math.sin(th) * pr), ...bdBrass });
+                }
+
+                // 10. Devtoo Chili Brand Icon ('devtoo' — no background)
+                const dvScale = 4.6;
+                const dvOx = 200, dvOy = 175;
+                const dvMap = (x, y) => ({ x: dvOx + (x - 32) * dvScale, y: dvOy + (y - 33) * dvScale });
+                const dvStemCol = { r: 203, g: 213, b: 225, lightR: 25, lightG: 32, lightB: 44 };
+                const dvRed = { r: 217, g: 4, b: 41, lightR: 198, lightG: 0, lightB: 35 };
+                const dvDarkRed = { r: 160, g: 12, b: 36, lightR: 138, lightG: 8, lightB: 30 };
+
+                function dvCubic(p0, p1, p2, p3, t) {
+                    const mt = 1 - t;
+                    return {
+                        x: mt * mt * mt * p0[0] + 3 * mt * mt * t * p1[0] + 3 * mt * t * t * p2[0] + t * t * t * p3[0],
+                        y: mt * mt * mt * p0[1] + 3 * mt * mt * t * p1[1] + 3 * mt * t * t * p2[1] + t * t * t * p3[1]
+                    };
+                }
+                function dvSampleSegs(segs, count) {
+                    const pts = [];
+                    const perSeg = Math.floor(count / segs.length);
+                    let rem = count - perSeg * segs.length;
+                    segs.forEach(seg => {
+                        const n = perSeg + (rem > 0 ? 1 : 0);
+                        if (rem > 0) rem--;
+                        for (let i = 0; i < n; i++) {
+                            const t = i / n;
+                            if (seg.length === 4) pts.push(dvCubic(seg[0], seg[1], seg[2], seg[3], t));
+                            else pts.push({ x: seg[0][0] + (seg[1][0] - seg[0][0]) * t, y: seg[0][1] + (seg[1][1] - seg[0][1]) * t });
+                        }
+                    });
+                    return pts;
+                }
+                function dvInPoly(pt, poly) {
+                    let inside = false;
+                    for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+                        const xi = poly[i].x, yi = poly[i].y, xj = poly[j].x, yj = poly[j].y;
+                        const intersect = ((yi > pt.y) !== (yj > pt.y)) && (pt.x < (xj - xi) * (pt.y - yi) / (yj - yi + 1e-9) + xi);
+                        if (intersect) inside = !inside;
+                    }
+                    return inside;
+                }
+
+                const dvStemSegs = [
+                    [[36, 8], [39, 8], [42, 10.5], [43, 13]],
+                    [[43, 13], [40, 13.5], [37, 15], [35, 17.5]],
+                    [[35, 17.5], [32, 15]],
+                    [[32, 15], [33.5, 12], [34.5, 9], [36, 8]]
+                ];
+                const dvBodySegs = [
+                    [[35, 17.5], [39, 18], [43, 22], [43.5, 27]],
+                    [[43.5, 27], [44, 34], [38, 43], [33, 49]],
+                    [[33, 49], [29.5, 53.5], [25, 57], [23, 58]],
+                    [[23, 58], [23.5, 55], [25.5, 50.5], [25, 46]],
+                    [[25, 46], [24, 39.5], [19.5, 31.5], [22, 24]],
+                    [[22, 24], [24, 18.5], [30, 17], [35, 17.5]]
+                ];
+                const dvShadeSegs = [
+                    [[35, 17.5], [39, 18], [43, 22], [43.5, 27]],
+                    [[43.5, 27], [44, 34], [38, 43], [33, 49]],
+                    [[33, 49], [31, 38]],
+                    [[31, 38], [32, 30], [33, 22], [35, 17.5]]
+                ];
+
+                const dvStemPoly = dvSampleSegs(dvStemSegs, 80);
+                const dvBodyPoly = dvSampleSegs(dvBodySegs, 180);
+                const dvShadePoly = dvSampleSegs(dvShadeSegs, 120);
+
+                // Stem outline (indices 0..49 = 50 pts)
+                dvSampleSegs(dvStemSegs, 50).forEach(pt => targetsDevtoo.push({ ...dvMap(pt.x, pt.y), ...dvStemCol }));
+                // Stem fill (35 pts)
+                let dvAdded = 0;
+                while (dvAdded < 35) {
+                    const rx = 31.5 + Math.random() * 12, ry = 7.5 + Math.random() * 10.5;
+                    if (dvInPoly({ x: rx, y: ry }, dvStemPoly)) {
+                        targetsDevtoo.push({ ...dvMap(rx, ry), ...dvStemCol });
+                        dvAdded++;
+                    }
+                }
+                // Chili body outline (indices 85..294 = 210 pts)
+                dvSampleSegs(dvBodySegs, 210).forEach(pt => targetsDevtoo.push({ ...dvMap(pt.x, pt.y), ...dvRed }));
+                // Shaded right half fill (135 pts)
+                dvAdded = 0;
+                while (dvAdded < 135) {
+                    const rx = 30.5 + Math.random() * 14, ry = 17.2 + Math.random() * 32.5;
+                    if (dvInPoly({ x: rx, y: ry }, dvShadePoly)) {
+                        targetsDevtoo.push({ ...dvMap(rx, ry), ...dvDarkRed });
+                        dvAdded++;
+                    }
+                }
+                // Bright left chili body fill (220 pts)
+                dvAdded = 0;
+                while (dvAdded < 220) {
+                    const rx = 20.5 + Math.random() * 23.5, ry = 17.2 + Math.random() * 41.2;
+                    const p = { x: rx, y: ry };
+                    if (dvInPoly(p, dvBodyPoly) && !dvInPoly(p, dvShadePoly)) {
+                        targetsDevtoo.push({ ...dvMap(rx, ry), ...dvRed });
+                        dvAdded++;
+                    }
+                }
             }
 
             // Easing function for smooth transition
@@ -1637,6 +1859,8 @@
                 if (m === 'calendar') return targetsCalendar[idx];
                 if (m === 'oneribul') return targetsOneribul[idx];
                 if (m === 'opsbare') return targetsOpsbare[idx];
+                if (m === 'bardrop') return targetsBardrop[idx];
+                if (m === 'devtoo') return targetsDevtoo[idx];
                 if (m === 'logo') return targetsLogo[idx];
                 return null;
             }
@@ -1770,6 +1994,32 @@
                     out[0] = 16; out[1] = 185; out[2] = 129; out[3] = 0.9;
                     return;
                 }
+                if (m === 'bardrop') {
+                    const tgt = targetsBardrop[p.index];
+                    if (tgt) {
+                        if (isDarkTheme) {
+                            out[0] = tgt.r; out[1] = tgt.g; out[2] = tgt.b; out[3] = 0.92;
+                        } else {
+                            out[0] = tgt.lightR; out[1] = tgt.lightG; out[2] = tgt.lightB; out[3] = 0.95;
+                        }
+                        return;
+                    }
+                    out[0] = 216; out[1] = 166; out[2] = 72; out[3] = 0.92;
+                    return;
+                }
+                if (m === 'devtoo') {
+                    const tgt = targetsDevtoo[p.index];
+                    if (tgt) {
+                        if (isDarkTheme) {
+                            out[0] = tgt.r; out[1] = tgt.g; out[2] = tgt.b; out[3] = 0.92;
+                        } else {
+                            out[0] = tgt.lightR; out[1] = tgt.lightG; out[2] = tgt.lightB; out[3] = 0.95;
+                        }
+                        return;
+                    }
+                    out[0] = 217; out[1] = 4; out[2] = 41; out[3] = 0.92;
+                    return;
+                }
                 if (m === 'logo') {
                     const tgt = targetsLogo[p.index];
                     if (tgt) {
@@ -1884,6 +2134,27 @@
                     connectRange(0, 159, true); // top pill
                     connectRange(200, 359, true); // middle pill
                     connectRange(400, 649, true); // bottom green pill
+                } else if (mode === 'bardrop' && lineAlpha > 0.05) {
+                    ctx.strokeStyle = isDarkTheme
+                        ? `rgba(216, 166, 72, ${(0.28 * lineAlpha).toFixed(3)})`
+                        : `rgba(168, 118, 28, ${(0.40 * lineAlpha).toFixed(3)})`;
+                    connectRange(0, 64, false); // beam top edge
+                    connectRange(65, 129, false); // beam bottom edge
+                    connectRange(235, 286, true); // left terracotta tile outline
+                    connectRange(365, 412, true); // right ivory tile outline
+                    ctx.strokeStyle = isDarkTheme
+                        ? `rgba(232, 226, 213, ${(0.26 * lineAlpha).toFixed(3)})`
+                        : `rgba(90, 86, 80, ${(0.36 * lineAlpha).toFixed(3)})`;
+                    connectRange(502, 591, true); // outer fulcrum ring
+                } else if (mode === 'devtoo' && lineAlpha > 0.05) {
+                    ctx.strokeStyle = isDarkTheme
+                        ? `rgba(203, 213, 225, ${(0.28 * lineAlpha).toFixed(3)})`
+                        : `rgba(25, 32, 44, ${(0.36 * lineAlpha).toFixed(3)})`;
+                    connectRange(0, 49, true); // stem outline
+                    ctx.strokeStyle = isDarkTheme
+                        ? `rgba(217, 4, 41, ${(0.30 * lineAlpha).toFixed(3)})`
+                        : `rgba(198, 0, 35, ${(0.40 * lineAlpha).toFixed(3)})`;
+                    connectRange(85, 294, true); // chili outline
                 }
             }
 
@@ -1947,7 +2218,7 @@
                 }
             });
 
-            const modes = ['float', 'web', 'automation', 'calendar', 'oneribul', 'opsbare', 'logo'];
+            const modes = ['float', 'web', 'automation', 'calendar', 'oneribul', 'opsbare', 'bardrop', 'devtoo', 'logo'];
             let autoCycleInterval = null;
 
             function switchMode(newMode) {
