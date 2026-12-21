@@ -5,4 +5,120 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=()"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://script.google.com https://*.clarity.ms https://c.bing.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com https://*.clarity.ms https://c.bing.com; img-src 'self' data: https: https://*.clarity.ms https://c.bing.com; frame-src 'none'; frame-ancestors 'none'; object-src 'none';"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://script.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; img-src 'self' data: https:; frame-src 'none'; frame-ancestors 'none'; object-src 'none';"
+
+# ── Permanent 301 Redirects from Legacy Legal URLs ──────────────
+
+[[redirects]]
+  from = "/privacy"
+  to = "/legal/privacy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/"
+  to = "/legal/privacy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/index.html"
+  to = "/legal/privacy/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms"
+  to = "/legal/terms/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms.html"
+  to = "/legal/terms/"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/bardrop.html"
+  to = "/privacy/bardrop"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/bardrop-delete-account"
+  to = "/legal/delete-account/#bardrop"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/bardrop-delete-account.html"
+  to = "/legal/delete-account/#bardrop"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/kelimevs.html"
+  to = "/privacy/kelimevs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/kelimevs-delete-account"
+  to = "/legal/delete-account/#kelimevs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/kelimevs-delete-account.html"
+  to = "/legal/delete-account/#kelimevs"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/ganot"
+  to = "/legal/privacy/#ganot"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/ganot.html"
+  to = "/legal/privacy/#ganot"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/oneribul"
+  to = "/legal/privacy/#oneribul"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/oneribul.html"
+  to = "/legal/privacy/#oneribul"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/planca"
+  to = "/legal/privacy/#planca"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/planca.html"
+  to = "/legal/privacy/#planca"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/devtoo"
+  to = "/legal/privacy/#devtoo"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy/devtoo.html"
+  to = "/legal/privacy/#devtoo"
+  status = 301
+  force = true

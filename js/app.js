@@ -1,5 +1,8 @@
 /* RieStudio Shared JavaScript Functions */
 
+// Centralized Google Apps Script Webhook URL (single source of truth)
+window.RIESTUDIO_WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzbUvHSAW_cb1s3kJ9UDQq1Zk-B21DeBGZ0NUKe0qSwqnUZGV_nCInrlK0XKbM59DpoZA/exec";
+
 // Theme Initialization (Instant execution in head to prevent FOUC)
 (function () {
     const savedTheme = localStorage.getItem('theme');
@@ -56,7 +59,7 @@ function updateThemeUI(isDark) {
     const sunIcon = document.getElementById('sunIcon');
     const moonIcon = document.getElementById('moonIcon');
 
-    const pathPrefix = window.location.pathname.includes('/privacy/') ? '../assets/images/brand/' : 'assets/images/brand/';
+    const pathPrefix = window.location.pathname.includes('/legal/') ? '/assets/images/brand/' : 'assets/images/brand/';
 
     if (isDark) {
         if (navbarLogo) navbarLogo.src = pathPrefix + 'riestudio-dark.png';
@@ -233,11 +236,17 @@ function initContactModal() {
         });
     }
 
-    const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzbUvHSAW_cb1s3kJ9UDQq1Zk-B21DeBGZ0NUKe0qSwqnUZGV_nCInrlK0XKbM59DpoZA/exec";
+    const WEBHOOK_URL = window.RIESTUDIO_WEBHOOK_URL;
 
     if (projectForm) {
         projectForm.addEventListener('submit', async (e) => {
             e.preventDefault();
+
+            // Honeypot spam protection
+            const honeypot = document.getElementById('projectWebsite');
+            if (honeypot && honeypot.value.trim() !== '') {
+                return;
+            }
 
             const email = document.getElementById('projectEmail').value.trim();
             const category = document.getElementById('projectCategory').value;

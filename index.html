@@ -461,11 +461,8 @@
             </div>
             <div class="flex flex-col sm:flex-row items-center gap-2 sm:gap-4 text-center sm:text-right">
                 <div class="flex flex-row items-center gap-2">
-                    <a href="privacy/index.html" class="hover:text-white hover-thick transition-colors duration-200"
-                        data-i18n="privacyPolicy">Gizlilik Politikası</a>
-                    <span class="text-zinc-500">•</span>
-                    <a href="terms.html" class="hover:text-white hover-thick transition-colors duration-200"
-                        data-i18n="termsOfUse">Kullanım Koşulları</a>
+                    <a href="/legal/" class="hover:text-white hover-thick transition-colors duration-200"
+                        data-i18n="legalCenter">Yasal Merkez</a>
                 </div>
                 <span class="hidden sm:inline text-zinc-500">•</span>
                 <a href="mailto:contact@riestudio.com.tr"
@@ -614,6 +611,8 @@
                         data-i18n="startProjectTitle">Projenizi Başlatın</h3>
 
                     <form id="projectForm" class="space-y-4">
+                        <input type="text" id="projectWebsite" name="website" tabindex="-1" autocomplete="off"
+                            class="hidden" aria-hidden="true">
                         <div>
                             <label class="block text-sm font-semibold text-zinc-400 mb-1.5"
                                 data-i18n="formEmail">E-posta Adresiniz</label>
@@ -639,6 +638,13 @@
                             <textarea id="projectDetails" rows="3" required
                                 class="w-full bg-zinc-900/60 border border-zinc-800/60 rounded-xl px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:border-orange-500/50 focus:ring-1 focus:ring-orange-500/50 transition-all duration-300 text-sm resize-none"></textarea>
                         </div>
+
+                        <p class="text-[11px] leading-relaxed text-zinc-400" data-i18n="formKvkkNote">
+                            Gönderdiğiniz bilgiler, talebinizi yanıtlamak amacıyla Google altyapısı (Google Apps Script)
+                            üzerinden işlenir. Ayrıntılar için <a href="/legal/privacy/#riestudio-web"
+                                class="text-[#9C035D] hover:underline">Gizlilik Politikası</a> sayfasını
+                            inceleyebilirsiniz.
+                        </p>
 
                         <button type="submit"
                             class="w-full py-3.5 px-6 rounded-xl font-bold text-white btn-gradient transition-all duration-300 transform hover:scale-[1.02] active:scale-[0.98] shadow-lg hover:shadow-orange-500/20 text-center block">
@@ -711,6 +717,8 @@
                 optSaaS: "Özel Yazılım / SaaS",
                 optOther: "Diğer",
                 btnSubmit: "Talebi Gönder",
+                legalCenter: "Yasal Merkez",
+                formKvkkNote: 'Gönderdiğiniz bilgiler, talebinizi yanıtlamak amacıyla Google altyapısı (Google Apps Script) üzerinden işlenir. Ayrıntılar için <a href="/legal/privacy/#riestudio-web" class="text-[#9C035D] hover:underline">Gizlilik Politikası</a> sayfasını inceleyebilirsiniz.',
                 btnBack: "Geri",
                 formSuccessTitle: "Talebiniz Alındı!",
                 btnClose: "Kapat"
@@ -752,6 +760,8 @@
                 optSaaS: "Custom Software / SaaS",
                 optOther: "Other",
                 btnSubmit: "Submit Request",
+                legalCenter: "Legal Center",
+                formKvkkNote: 'Information you submit is processed via Google infrastructure (Google Apps Script) to respond to your inquiry. See our <a href="/legal/privacy/#riestudio-web" class="text-[#9C035D] hover:underline">Privacy Policy</a> for details.',
                 btnBack: "Back",
                 formSuccessTitle: "Request Received!",
                 btnClose: "Close"
@@ -1062,15 +1072,16 @@
                     if (step1) step1.classList.remove('hidden');
                 });
             }
-
-            // ── Google Apps Script Webhook URL ──────────────────────────
-            // Adım 4'te aldığınız URL'yi buraya yapıştırın:
-            const WEBHOOK_URL = "https://script.google.com/macros/s/AKfycbzbUvHSAW_cb1s3kJ9UDQq1Zk-B21DeBGZ0NUKe0qSwqnUZGV_nCInrlK0XKbM59DpoZA/exec";
-            // ─────────────────────────────────────────────────────────────
+            const WEBHOOK_URL = window.RIESTUDIO_WEBHOOK_URL;
 
             if (projectForm) {
                 projectForm.addEventListener('submit', async (e) => {
                     e.preventDefault();
+
+                    const honeypot = document.getElementById('projectWebsite');
+                    if (honeypot && honeypot.value.trim() !== '') {
+                        return;
+                    }
 
                     const email = document.getElementById('projectEmail').value.trim();
                     const category = document.getElementById('projectCategory').value;
