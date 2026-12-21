@@ -295,7 +295,9 @@
                 const deleteLink = p.deletableViaForm
                     ? `<span class="text-zinc-600 mx-1.5">&middot;</span><a href="/legal/delete-account/#${p.id}">${t.linkDelete}</a>`
                     : '';
-                const privacyHref = p.privacyUrl || `/legal/privacy/#${p.id}`;
+                const privacyHref = p.privacyUrl
+                    ? (lang === 'en' ? `${p.privacyUrl}/en/` : `${p.privacyUrl}/`)
+                    : `/legal/privacy/#${p.id}`;
                 return `
                     <tr>
                         <td>

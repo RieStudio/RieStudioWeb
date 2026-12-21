@@ -8,11 +8,17 @@
             const isDark = savedTheme ? (savedTheme === 'dark') : true;
             if (isDark) document.documentElement.classList.add('dark');
             else document.documentElement.classList.remove('dark');
+            if (localStorage.getItem('userLanguage') === 'en') {
+                location.replace('/privacy/kelimevs/en/');
+            }
         })();
     </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KelimeVS Gizlilik Politikası ve KVKK Aydınlatma Metni</title>
+    <link rel="alternate" hreflang="tr" href="https://riestudio.com.tr/privacy/kelimevs/">
+    <link rel="alternate" hreflang="en" href="https://riestudio.com.tr/privacy/kelimevs/en/">
+    <link rel="alternate" hreflang="x-default" href="https://riestudio.com.tr/privacy/kelimevs/en/">
     <link class="favicon" rel="icon" type="image/png" href="/assets/icons/riestudio.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="/js/app.js"></script>
@@ -43,8 +49,24 @@
                         <a href="/services.html" data-nav="services" class="nav-link-item relative z-10 px-4 h-full flex items-center text-base font-medium"><span>Hizmetlerimiz</span></a>
                         <button id="contactBtn" data-nav="contact" class="nav-link-item relative z-10 px-4 h-full flex items-center text-base font-medium"><span>İletişim</span></button>
                     </div>
+                    <div class="relative group">
+                        <button id="languageButton" class="flex items-center px-3 py-2 text-base font-semibold text-gray-300 hover:text-white" aria-label="Dil Seçimi">
+                            <span class="relative z-10 flex items-center"><span id="current-lang-text" class="mr-2">TR</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></span>
+                        </button>
+                        <div id="languageDropdown" class="hidden absolute right-0 mt-2 w-36 bg-zinc-900/95 backdrop-blur-md rounded-lg shadow-xl border border-zinc-800/50 overflow-hidden z-50">
+                            <a href="/privacy/kelimevs/" hreflang="tr" data-lang="tr" class="active-lang-option block px-4 py-2.5 text-sm text-gray-300 hover:bg-gray-700/50 hover:text-white transition-colors duration-200"><span class="font-medium">TR</span><span class="ml-2 text-gray-400">Türkçe</span></a>
+                            <a href="/privacy/kelimevs/en/" hreflang="en" data-lang="en" class="block px-4 py-2.5 text-sm text-gray-300 hover:bg-gray-700/50 hover:text-white transition-colors duration-200"><span class="font-medium">EN</span><span class="ml-2 text-gray-400">English</span></a>
+                        </div>
+                    </div>
                 </div>
-                <div class="md:hidden flex items-center">
+                <div class="md:hidden flex items-center space-x-2">
+                    <div class="relative">
+                        <button id="mobileLanguageButton" class="flex items-center px-2.5 py-2 text-sm font-medium text-gray-300 hover:text-white" aria-label="Dil Seçimi"><span id="mobile-lang-text" class="mr-1">TR</span><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg></button>
+                        <div id="mobileLanguageDropdown" class="hidden absolute right-0 mt-2 w-36 bg-zinc-900/95 backdrop-blur-md rounded-lg shadow-xl border border-zinc-800/50 overflow-hidden z-50">
+                            <a href="/privacy/kelimevs/" hreflang="tr" data-lang="tr" class="active-lang-option block px-4 py-2.5 text-sm text-gray-300 hover:bg-gray-700/50 hover:text-white transition-colors duration-200"><span class="font-medium">TR</span><span class="ml-2 text-gray-400">Türkçe</span></a>
+                            <a href="/privacy/kelimevs/en/" hreflang="en" data-lang="en" class="block px-4 py-2.5 text-sm text-gray-300 hover:bg-gray-700/50 hover:text-white transition-colors duration-200"><span class="font-medium">EN</span><span class="ml-2 text-gray-400">English</span></a>
+                        </div>
+                    </div>
                     <button id="mobile-menu-button" class="text-gray-300 hover:text-white focus:outline-none p-2">
                         <svg id="menu-icon" class="w-6 h-6 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" /></svg>
                     </button>
@@ -310,6 +332,37 @@
         document.addEventListener('DOMContentLoaded', () => {
             if (typeof initMobileMenu === 'function') initMobileMenu();
             if (typeof initContactModal === 'function') initContactModal();
+
+            const langBtn = document.getElementById('languageButton');
+            const langDrop = document.getElementById('languageDropdown');
+            const mobileLangBtn = document.getElementById('mobileLanguageButton');
+            const mobileLangDrop = document.getElementById('mobileLanguageDropdown');
+            if (langBtn && langDrop) langBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = langDrop.classList.toggle('hidden');
+                const arrow = langBtn.querySelector('svg');
+                if (arrow) arrow.classList.toggle('rotate-180', !isHidden);
+                if (mobileLangDrop) { mobileLangDrop.classList.add('hidden'); const ma = mobileLangBtn && mobileLangBtn.querySelector('svg'); if (ma) ma.classList.remove('rotate-180'); }
+            });
+            if (mobileLangBtn && mobileLangDrop) mobileLangBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const isHidden = mobileLangDrop.classList.toggle('hidden');
+                const arrow = mobileLangBtn.querySelector('svg');
+                if (arrow) arrow.classList.toggle('rotate-180', !isHidden);
+                if (langDrop) { langDrop.classList.add('hidden'); const da = langBtn && langBtn.querySelector('svg'); if (da) da.classList.remove('rotate-180'); }
+            });
+            document.querySelectorAll('#languageDropdown [data-lang], #mobileLanguageDropdown [data-lang]').forEach(link => {
+                link.addEventListener('click', () => {
+                    const lang = link.getAttribute('data-lang');
+                    if (lang) localStorage.setItem('userLanguage', lang);
+                });
+            });
+            document.addEventListener('click', () => {
+                if (langDrop) langDrop.classList.add('hidden');
+                if (mobileLangDrop) mobileLangDrop.classList.add('hidden');
+                const da = langBtn && langBtn.querySelector('svg'); if (da) da.classList.remove('rotate-180');
+                const ma = mobileLangBtn && mobileLangBtn.querySelector('svg'); if (ma) ma.classList.remove('rotate-180');
+            });
         });
     </script>
 </body>

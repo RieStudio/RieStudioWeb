@@ -340,6 +340,7 @@
                 const pkg = p.packageName ? ` <code>${p.packageName}</code>` : '';
 
                 if (p.privacyUrl) {
+                    const targetUrl = lang === 'en' ? `${p.privacyUrl}/en/` : `${p.privacyUrl}/`;
                     return `
                         <section id="${p.id}" class="legal-product-block">
                             <div class="legal-product-head">
@@ -347,7 +348,7 @@
                                 <p class="legal-product-meta">${d.category} &middot; ${d.mode} &middot; ${d.status}</p>
                             </div>
                             <p>${t.lblFullNoticeDesc}</p>
-                            <p><a href="${p.privacyUrl}">${p.name} ${t.lblFullNoticeSuffix}</a></p>
+                            <p><a href="${targetUrl}">${p.name} ${t.lblFullNoticeSuffix}</a></p>
                         </section>
                     `;
                 }
