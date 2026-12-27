@@ -2956,13 +2956,14 @@ html:not(.dark) #contactModal a.group.bg-zinc-900\/40:hover {
 }
 
 #contactModal a.group:hover .w-12,
-#contactModal a.group .w-12 {
-    background-color: #09090b !important;
-}
-
+#contactModal a.group .w-12,
 html:not(.dark) #contactModal a.group:hover .w-12,
-html:not(.dark) #contactModal a.group .w-12 {
-    background-color: #f4f4f5 !important;
+html:not(.dark) #contactModal a.group .w-12,
+html:not(.dark) #contactModal a[target="_blank"] .w-12,
+html:not(.dark) #contactModal a[href^="mailto:"] .w-12,
+html:not(.dark) #contactModal a[target="_blank"]:hover .w-12,
+html:not(.dark) #contactModal a[href^="mailto:"]:hover .w-12 {
+    background-color: transparent !important;
 }
 
 /* Form odak (focus) renkleri: turuncu yerine magenta */
@@ -3948,4 +3949,14 @@ html:not(.dark) body.legal-page footer a {
 
 html:not(.dark) body.legal-page footer a:hover {
     color: #111827 !important;
+}
+
+/* Light Mode Footer Link Hover (matches dark mode hover:text-white emphasis) */
+html:not(.dark) footer a:hover {
+    color: #000000 !important;
+}
+
+/* Optical vertical centering for navbar logo (visible mark sits 9px above center in 480x520 PNG) */
+#navbarLogo {
+    transform: translateY(1.73%);
 }
