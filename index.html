@@ -2198,12 +2198,18 @@
                         key = (r << 16) | (g << 8) | b;
                     } else if (fromFloat) {
                         resolveModeColor(p, mode, isDarkTheme, _c2);
-                        // Exact smooth interpolation per destination color group (3-7 smooth fills total)
-                        r = Math.round(baseFloatR + (_c2[0] - baseFloatR) * t);
-                        g = Math.round(baseFloatG + (_c2[1] - baseFloatG) * t);
-                        b = Math.round(baseFloatB + (_c2[2] - baseFloatB) * t);
-                        a = +(baseFloatA + (_c2[3] - baseFloatA) * t).toFixed(3);
-                        key = (_c2[0] << 16) | (_c2[1] << 8) | _c2[2];
+                        const tf = targetsFloat[i];
+                        const nr = tf ? tf.normR : 0.5;
+                        const bIdx = nr < 0.25 ? 3 : nr < 0.48 ? 2 : nr < 0.72 ? 1 : 0;
+                        const fR = isDarkTheme ? (bIdx === 3 ? 255 : bIdx === 2 ? 232 : bIdx === 1 ? 206 : 182) : (bIdx === 3 ? 156 : bIdx === 2 ? 142 : bIdx === 1 ? 116 : 100);
+                        const fG = isDarkTheme ? (bIdx === 3 ? 232 : bIdx === 2 ? 216 : bIdx === 1 ? 214 : 196) : (bIdx === 3 ? 3 : bIdx === 2 ? 48 : bIdx === 1 ? 96 : 110);
+                        const fB = isDarkTheme ? (bIdx === 3 ? 248 : bIdx === 2 ? 248 : bIdx === 1 ? 252 : 245) : (bIdx === 3 ? 93 : bIdx === 2 ? 104 : bIdx === 1 ? 120 : 126);
+                        const fA = isDarkTheme ? (bIdx === 3 ? 0.82 : bIdx === 2 ? 0.56 : bIdx === 1 ? 0.34 : 0.16) : (bIdx === 3 ? 0.78 : bIdx === 2 ? 0.56 : bIdx === 1 ? 0.36 : 0.18);
+                        r = Math.round(fR + (_c2[0] - fR) * t);
+                        g = Math.round(fG + (_c2[1] - fG) * t);
+                        b = Math.round(fB + (_c2[2] - fB) * t);
+                        a = +(fA + (_c2[3] - fA) * t).toFixed(3);
+                        key = ((_c2[0] >> 2) << 18) | (bIdx << 14) | ((_c2[1] >> 2) << 6) | (_c2[2] >> 2);
                     } else if (toFloat) {
                         resolveModeColor(p, prevMode, isDarkTheme, _c1);
                         const tf = targetsFloat[i];
