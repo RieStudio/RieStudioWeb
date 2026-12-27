@@ -830,7 +830,7 @@
                     } else if (element.tagName === 'IMG' && element.hasAttribute('alt')) {
                         element.alt = t[key];
                     } else {
-                        element.textContent = t[key];
+                        element.innerHTML = t[key];
                     }
                 }
             });
