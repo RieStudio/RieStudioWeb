@@ -330,7 +330,7 @@
                             class="h-full w-auto object-contain">
                     </div>
                 </div>
-                <span class="app-version absolute bottom-1.5 right-2.5 sm:bottom-3 sm:right-4 font-mono text-[9px] sm:text-xs text-zinc-500 font-medium tracking-tight tabular-nums">v2.1.0</span>
+                <span data-version-key="bardrop" class="app-version absolute bottom-1.5 right-2.5 sm:bottom-3 sm:right-4 font-mono text-[9px] sm:text-xs text-zinc-500 font-medium tracking-tight tabular-nums">v2.1.0</span>
             </div>
 
             <!-- 2. KelimeVS (Mobile Row) -->
@@ -382,7 +382,7 @@
                             class="h-full w-auto object-contain">
                     </div>
                 </div>
-                <span class="app-version absolute bottom-1.5 right-2.5 sm:bottom-3 sm:right-4 font-mono text-[9px] sm:text-xs text-zinc-500 font-medium tracking-tight tabular-nums">v1.5.2</span>
+                <span data-version-key="kelimevs" class="app-version absolute bottom-1.5 right-2.5 sm:bottom-3 sm:right-4 font-mono text-[9px] sm:text-xs text-zinc-500 font-medium tracking-tight tabular-nums">v1.5.2</span>
             </div>
 
             <!-- 2. Ganot (Mobile Row) -->
@@ -453,7 +453,7 @@
                             class="h-full w-auto object-contain">
                     </a>
                 </div>
-                <span class="app-version absolute bottom-1.5 right-2.5 sm:bottom-3 sm:right-4 font-mono text-[9px] sm:text-xs text-zinc-500 font-medium tracking-tight tabular-nums">v2.11.0</span>
+                <span data-version-key="ganot" class="app-version absolute bottom-1.5 right-2.5 sm:bottom-3 sm:right-4 font-mono text-[9px] sm:text-xs text-zinc-500 font-medium tracking-tight tabular-nums">v2.11.0</span>
             </div>
 
             <!-- 2. ÖneriBul (Mobile Row) -->
@@ -566,10 +566,10 @@
                             </svg>
                             <span class="hidden sm:inline" data-i18n="btnDownload">APK İndir</span>
                         </a>
-                        <span class="app-version mt-1 font-mono text-[9px] text-zinc-500 font-medium tracking-tight tabular-nums leading-none">v5.0.1</span>
+                        <span data-version-key="oneribul" class="app-version mt-1 font-mono text-[9px] text-zinc-500 font-medium tracking-tight tabular-nums leading-none">v5.0.1</span>
                     </div>
                 </div>
-                <span class="app-version hidden md:inline absolute bottom-3 right-4 font-mono text-xs text-zinc-500 font-medium tracking-tight tabular-nums">v5.0.1</span>
+                <span data-version-key="oneribul" class="app-version hidden md:inline absolute bottom-3 right-4 font-mono text-xs text-zinc-500 font-medium tracking-tight tabular-nums">v5.0.1</span>
             </div>
 
             <!-- 3. Planca (Mobile Row) -->
@@ -685,10 +685,10 @@
                             </svg>
                             <span class="hidden sm:inline" data-i18n="btnDownload">APK İndir</span>
                         </a>
-                        <span class="app-version mt-1 font-mono text-[9px] text-zinc-500 font-medium tracking-tight tabular-nums leading-none">v1.5.3</span>
+                        <span data-version-key="planca" class="app-version mt-1 font-mono text-[9px] text-zinc-500 font-medium tracking-tight tabular-nums leading-none">v1.5.3</span>
                     </div>
                 </div>
-                <span class="app-version hidden md:inline absolute bottom-3 right-4 font-mono text-xs text-zinc-500 font-medium tracking-tight tabular-nums">v1.5.3</span>
+                <span data-version-key="planca" class="app-version hidden md:inline absolute bottom-3 right-4 font-mono text-xs text-zinc-500 font-medium tracking-tight tabular-nums">v1.5.3</span>
             </div>
 
             <!-- 4. Devtoo (Web Row) -->
@@ -2027,6 +2027,51 @@
                 updateThemeUI(document.documentElement.classList.contains('dark'));
             }
         });
+    </script>
+
+    <!-- Dynamic App Versions (Google Sheets / Apps Script) -->
+    <script>
+        (function () {
+            // Google Apps Script Web App URL'nizi buraya yapıştırın:
+            const VERSIONS_URL = 'https://script.google.com/macros/s/AKfycbyNvKsj2561PPnJ-OS13N7ZiEJIxZLBWkCXuSpdPW_ur816wxyIzarTtNPM7vmCRS5k/exec';
+            if (!VERSIONS_URL) return;
+
+            const CACHE_KEY = 'riestudio_versions_v1';
+            const CACHE_TTL_MS = 2 * 60 * 1000; // 2 dakika
+
+            function applyVersions(data) {
+                if (!data || typeof data !== 'object') return;
+                document.querySelectorAll('[data-version-key]').forEach(el => {
+                    const key = el.getAttribute('data-version-key');
+                    const raw = data[key];
+                    if (typeof raw !== 'string' && typeof raw !== 'number') return;
+                    const cleaned = String(raw).trim();
+                    if (!cleaned) return;
+                    el.textContent = cleaned.startsWith('v') ? cleaned : 'v' + cleaned;
+                });
+            }
+
+            try {
+                const cached = sessionStorage.getItem(CACHE_KEY);
+                if (cached) {
+                    const parsed = JSON.parse(cached);
+                    if (parsed && parsed.data) {
+                        applyVersions(parsed.data);
+                    }
+                }
+            } catch (_) {}
+
+            fetch(VERSIONS_URL + '?t=' + Date.now(), { cache: 'no-store' })
+                .then(r => (r.ok ? r.json() : null))
+                .then(data => {
+                    if (!data || typeof data !== 'object') return;
+                    applyVersions(data);
+                    try {
+                        sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data }));
+                    } catch (_) {}
+                })
+                .catch(() => {});
+        })();
     </script>
 </body>
 
