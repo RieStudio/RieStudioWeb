@@ -129,13 +129,14 @@
                 modeType: 'online',
                 status: 'Google Play Store',
                 adsSummary: 'Google AdMob (Reklam Tercihi)',
-                summary: 'Çevrimiçi kelime düellosu; Firebase Auth, Cloudflare Workers/Durable Objects ve onay kapılı Google AdMob kullanır. Analitik, Crashlytics, push bildirim ve gerçek para ödemesi yoktur.',
+                summary: 'Çevrimiçi kelime düellosu; Firebase Auth, Cloudflare Workers/Durable Objects, Google Play Billing (uygulama içi satın alma) ve onay kapılı Google AdMob kullanır. Analitik, Crashlytics ve push bildirim yoktur.',
                 dataCollected: [
                     '<strong>Kimlik ve Hesap Verileri:</strong> Firebase Authentication UID (misafir/anonim veya Google ile giriş); Google ile girişte Firebase Auth üzerinde e-posta, görünen ad ve profil fotoğrafı URL’si (<strong>KelimeVS sunucusu e-postayı saklamaz</strong>); takma ad (misafirlerde <code>M-####</code>, Google bağlı hesaplarda kullanıcı seçimi); isteğe bağlı Google profil fotoğrafı URL’si (ayarlardan kapatılıp hazır avatar seçilebilir); kalıcı arkadaş kodu (<code>KV-XXXXXX</code>, Google bağlı hesaplar için).',
                     '<strong>Oyun ve Sosyal Veriler:</strong> Maç istatistikleri, başarımlar, haftalık liderlik sıralaması, sanal jeton/enerji ve envanter (çerçeve/avatar); arkadaş listesi, arkadaşlık/maç istekleri ve engellenenler listesi; çevrimiçi maçlardaki kelime tahminleri (<strong>sohbet/chat özelliği yoktur</strong>).',
                     '<strong>Kullanıcı İçeriği ve Moderasyon:</strong> Oyuncu şikayet/rapor kayıtları (şikayet nedeni, maç içi kelime tahminleri ve yalnızca “Diğer” seçeneğinde en fazla 300 karakter serbest metin); kelime itiraz/öneri kayıtları (sunucuda kullanıcı kimliği olmadan anonim toplu sayaç).',
                     '<strong>Reklam ve Teknik Veriler:</strong> Google AdMob SDK (<code>AAID / AD_ID</code>, IP, cihaz/İS bilgileri, reklam etkileşimleri); ödüllü reklam doğrulaması (SSV) için tek kullanımlık oturum anahtarı (token) ve Firebase UID; hız sınırı (rate limit) ve güvenlik için IP adresi yalnızca geçici olarak bellekte işlenir (kalıcı tabloda saklanmaz).',
-                    '<strong>İşlenmeyen Veriler:</strong> Üçüncü taraf analitik, çökme raporlama (Crashlytics vb.), push bildirim servisi ve uygulama içi gerçek para/ödeme verisi <strong>bulunmamaktadır</strong>.'
+                    '<strong>Uygulama İçi Satın Almalar (Google Play):</strong> Ödemeler Google Play üzerinden alınır; kart veya ödeme bilgileri tarafımıza iletilmez. Satın almayı doğrulamak, jetonları hesaba eklemek, iadeleri işlemek ve kötüye kullanımı önlemek için sipariş numarası, satın alma kodu, ürün, tarih ve hesap kimliği işlenir.',
+                    '<strong>İşlenmeyen Veriler:</strong> Üçüncü taraf analitik, çökme raporlama (Crashlytics vb.) ve push bildirim servisi <strong>bulunmamaktadır</strong>.'
                 ],
                 thirdParties: [
                     { name: 'Cloudflare, Inc.', purpose: 'Oyun sunucusu barındırma, veritabanı (Workers / Durable Objects), güvenlik ve teknik hata logları', url: 'https://www.cloudflare.com/privacypolicy/' },
@@ -153,13 +154,14 @@
                 modeType: 'online',
                 status: 'Google Play Store',
                 adsSummary: 'Google AdMob (Ad Choice Gate)',
-                summary: 'Online word duel game using Firebase Auth, Cloudflare Workers/Durable Objects, and consent-gated Google AdMob. No analytics, Crashlytics, push notifications, or real-money purchases.',
+                summary: 'Online word duel game using Firebase Auth, Cloudflare Workers/Durable Objects, Google Play Billing (in-app purchases), and consent-gated Google AdMob. No analytics, Crashlytics, or push notifications.',
                 dataCollected: [
                     '<strong>Identity &amp; Account Data:</strong> Firebase Authentication UID (guest or Google Sign-In); for Google Sign-In, email, display name, and profile photo URL in Firebase Auth (<strong>KelimeVS server does not store your email</strong>); nickname (<code>M-####</code> for guests, custom for Google accounts); optional Google profile photo URL (can be turned off in settings); permanent friend code (<code>KV-XXXXXX</code> for Google-linked accounts).',
                     '<strong>Gameplay &amp; Social Data:</strong> Match stats, achievements, weekly leaderboard rank, virtual coins/energy, inventory (frames/avatars), friends list, friend/match requests, blocked users, and in-match word guesses (<strong>no chat feature</strong>).',
                     '<strong>User Content &amp; Moderation:</strong> Player report records (reason, in-match word guesses, and up to 300 chars of free text only when “Other” is chosen); word objections/suggestions stored as anonymous aggregate counters with no user ID.',
                     '<strong>Advertising &amp; Technical Data:</strong> Google AdMob SDK (<code>AAID / AD_ID</code>, IP, device/OS, ad interactions); one-time token and Firebase UID for rewarded ad SSV verification; IP address processed only temporarily in memory for rate limiting and security (not stored in persistent tables).',
-                    '<strong>Not Processed:</strong> No third-party analytics, crash reporting (Crashlytics), push notifications, or real-money IAP/payment data.'
+                    '<strong>In-App Purchases (Google Play):</strong> Payments are processed via Google Play; card or payment details are never shared with us. Order ID, purchase token, product, date, and account ID are processed to verify purchases, credit coins, handle refunds, and prevent abuse.',
+                    '<strong>Not Processed:</strong> No third-party analytics, crash reporting (Crashlytics), or push notifications.'
                 ],
                 thirdParties: [
                     { name: 'Cloudflare, Inc.', purpose: 'Game server hosting, database (Workers / Durable Objects), security and technical error logs', url: 'https://www.cloudflare.com/privacypolicy/' },
